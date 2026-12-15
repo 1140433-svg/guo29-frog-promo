@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25183f">
+  <meta name="description" content="在校園園遊會找到青蛙工作人員、完成合照與社群分享，享攤位餐點單筆 85 折優惠！">
+  <link rel="icon" href="data:,">
+  <title>蛙哩咧｜攤位嘓二九・尋蛙任務</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #261b40;
+      --green: #5b438e;
+      --lime: #e8d9ff;
+      --cream: #fffdf8;
+      --orange: #f2bd70;
+      --muted: #716982;
+      --line: #e5dcf1;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 8% 8%, #eee4ff 0, transparent 32rem),
+        radial-gradient(ellipse at 92% 46%, #f8e9dc 0, transparent 34rem),
+        #f7f3fc;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { padding: 18px 0; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #594181;
+      font-size: .95rem;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f8e5a7, #e6d5ff);
+      font-size: 23px;
+      box-shadow: 0 4px 16px #7153a333;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(42px, 8vw, 88px) 0;
+      border: 1px solid #604b83;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 80% 28%, #f8db9c55 0 1px, transparent 2px),
+        radial-gradient(circle at 80% 28%, #f8db9c20 0 12%, transparent 30%),
+        radial-gradient(ellipse at 85% 85%, #704e9c 0, transparent 42%),
+        linear-gradient(125deg, #211735, #382451 58%, #49305f);
+      box-shadow: 0 24px 70px #38245130;
+    }
+    .hero::before {
+      position: absolute;
+      top: 9%;
+      right: 7%;
+      color: #f7dfa9;
+      content: "✦　·　　 ✧　　·　✦";
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      letter-spacing: .3em;
+      opacity: .8;
+      text-shadow: 0 0 18px #f7dfa988;
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 650px; padding: 0 7%; }
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 16px;
+      padding: 5px 13px;
+      border: 1px solid #a68fc4;
+      border-radius: 99px;
+      background: #ffffff12;
+      color: #f3d996;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 8vw, 5.2rem);
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+    h1 { color: #fffaf2; }
+    h1 span { color: #e8d5ff; }
+    .hero-copy { max-width: 510px; margin: 20px 0 28px; color: #e5dbef; font-size: clamp(1rem, 2vw, 1.2rem); }
+    .discount {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 27px;
+      padding: 8px 18px;
+      border: 1px solid #ffe4a3;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f8d78e, #f2b66f);
+      color: #38244f;
+      font-weight: 900;
+      transform: rotate(-2deg);
+      box-shadow: 0 8px 26px #e6b45e44;
+    }
+    .discount strong { font-size: 2rem; line-height: 1; }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7858a8, #594181);
+      color: white;
+      font: inherit;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+      cursor: pointer;
+    }
+    .button:hover { background: linear-gradient(135deg, #8968b8, #674a94); transform: translateY(-2px); }
+    .button:focus-visible, a:focus-visible, button:focus-visible {
+      outline: 3px solid #d8aaef;
+      outline-offset: 3px;
+    }
+    .frog-art {
+      position: absolute;
+      right: 7%;
+      bottom: 7%;
+      display: grid;
+      width: clamp(145px, 26vw, 270px);
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px dashed #efdaa7;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ead7ff36, #d5bbf111 68%, transparent 70%);
+      font-size: clamp(6rem, 17vw, 12rem);
+      transform: rotate(8deg);
+      filter: drop-shadow(0 0 28px #d2a9ff55);
+      animation: float 5s ease-in-out infinite;
+    }
+    .frog-art::before {
+      position: absolute;
+      inset: 9%;
+      border: 1px solid #f0d99b88;
+      border-radius: 50%;
+      content: "";
+      transform: rotate(-18deg) scaleX(.72);
+    }
+    .frog-art::after {
+      position: absolute;
+      top: 13%;
+      right: 13%;
+      color: #ffe6a9;
+      content: "✦";
+      font-size: 2rem;
+      text-shadow: 0 0 18px #ffe6a9;
+    }
+    section { padding: 68px 0 0; }
+    .section-heading { margin: 0 0 8px; color: #39284f; font-size: clamp(1.7rem, 4vw, 2.35rem); letter-spacing: -.03em; }
+    .section-heading::before { margin-right: 10px; color: #a17bc6; content: "✧"; font-size: .75em; vertical-align: .12em; }
+    .section-intro { margin: 0 0 25px; color: var(--muted); }
+    .event-card {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .info-card, .step-card, .rules {
+      border: 1px solid #e8def1;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fffefa, #fcf8ff);
+      box-shadow: 0 10px 28px #5540710c;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .info-card:hover, .step-card:hover { transform: translateY(-3px); box-shadow: 0 15px 32px #5540711a; }
+    .info-card { padding: 24px; }
+    .info-label { margin: 0 0 6px; color: var(--muted); font-size: .88rem; font-weight: 800; }
+    .info-value { margin: 0; font-size: 1.18rem; font-weight: 900; }
+    .info-note { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 25px;
+    }
+    .step-card { position: relative; padding: 22px 18px; }
+    .step-number {
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #f4e3a8, #e9d8ff);
+      color: var(--green);
+      font-weight: 900;
+    }
+    .step-card h3 { margin: 0 0 7px; font-size: 1.05rem; }
+    .step-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .sample-post {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: 1px solid #e4d7f0;
+      background: linear-gradient(120deg, #f1e8fb, #fff8e9);
+    }
+    .sample-post p { margin: 0; font-weight: 900; }
+    .copy-button {
+      min-height: 42px;
+      padding: 8px 16px;
+      border: 1px solid #d8c8e8;
+      border-radius: 99px;
+      background: var(--cream);
+      color: #594181;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .copy-status { flex-basis: 100%; margin: -8px 0 0; color: #594181; font-size: .9rem; }
+    .rules { padding: clamp(22px, 4vw, 34px); }
+    .rules ul { display: grid; gap: 14px; margin: 20px 0 0; padding-left: 1.3em; }
+    .rules li { padding-left: 3px; }
+    .rules li::marker { color: #8969af; }
+    .safety {
+      margin-top: 20px;
+      padding: 17px 20px;
+      border-left: 4px solid var(--orange);
+      border-radius: 0 14px 14px 0;
+      background: linear-gradient(100deg, #fff1df, #fffaf0);
+    }
+    .safety strong { display: block; margin-bottom: 3px; }
+    footer { padding: 58px 0 32px; color: var(--muted); text-align: center; font-size: .9rem; }
+    footer strong { color: #594181; }
+    @keyframes twinkle { from { opacity: .48; } to { opacity: 1; } }
+    @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+
+    @media (max-width: 760px) {
+      .hero { border-radius: 25px; }
+      .hero-content { padding-inline: 7%; }
+      .hero-copy { max-width: 440px; }
+      .frog-art { right: 2%; bottom: 3%; opacity: .43; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      section { padding-top: 54px; }
+    }
+    @media (max-width: 500px) {
+      .wrap { width: min(100% - 28px, 1080px); }
+      .hero { padding-block: 48px; }
+      .hero-content { padding-inline: 22px; }
+      .frog-art { right: -32px; bottom: -27px; opacity: .22; }
+      .hero-copy { position: relative; z-index: 1; }
+      .event-card, .steps { grid-template-columns: 1fr; }
+      .info-card { padding: 20px; }
+      .sample-post { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .hero::before, .frog-art { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="#" aria-label="蛙哩咧活動首頁">
+      <span class="brand-mark" aria-hidden="true">🐸</span>
+      <span>蛙哩咧 — 攤位嘓二九</span>
+    </a>
+  </header>
+
+  <main>
+    <div class="hero wrap">
+      <div class="hero-content">
+        <p class="eyebrow">校園園遊會限定・尋蛙任務</p>
+        <h1>蛙哩咧！<br><span>青蛙出沒中</span></h1>
+        <p class="hero-copy">校園裡出現神秘青蛙啦！拿起手機捕捉他的身影，完成指定任務，就能把好運和美味一起帶走。</p>
+        <div class="discount" aria-label="餐點單筆消費八五折">
+          <strong>85 折</strong><span>餐點單筆優惠</span>
+        </div>
+        <div><a class="button" href="#how-to">看看怎麼參加 <span aria-hidden="true">　↓</span></a></div>
+      </div>
+      <div class="frog-art" aria-hidden="true">🐸</div>
+    </div>
+
+    <section class="wrap" aria-labelledby="event-title">
+      <h2 class="section-heading" id="event-title">活動時間與地點</h2>
+      <p class="section-intro">記得在活動當天完成任務，並於結帳前出示已發布的貼文。</p>
+      <div class="event-card">
+        <article class="info-card">
+          <p class="info-label">📅 活動日期</p>
+          <p class="info-value">116/02/13</p>
+          <p class="info-note">優惠兌換至攤位收攤或餐點售完為止。</p>
+        </article>
+        <article class="info-card">
+          <p class="info-label">📍 青蛙出沒範圍</p>
+          <p class="info-value">校園園遊會活動區域內</p>
+          <p class="info-note">請勿進入教學管制區或危險區域尋找。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="how-to" aria-labelledby="how-title">
+      <h2 class="section-heading" id="how-title">參加流程</h2>
+      <p class="section-intro">完成以下 4 個步驟，結帳時出示貼文即可享優惠。</p>
+      <div class="steps">
+        <article class="step-card">
+          <span class="step-number">01</span>
+          <h3>校園尋蛙</h3>
+          <p>在校園園遊會活動區域，尋找穿著「青蛙裝」的工作人員。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">02</span>
+          <h3>成功合照</h3>
+          <p>禮貌詢問後合照，照片須清楚拍到你本人與青蛙裝扮者。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">03</span>
+          <h3>社群分享</h3>
+          <p>發布合照，完整放入指定文案，並標記（@）2 位真實朋友。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">04</span>
+          <h3>攤位兌換</h3>
+          <p>結帳前向工作人員出示已發布的貼文畫面，確認後享單筆餐點 85 折。</p>
+        </article>
+      </div>
+      <div class="sample-post">
+        <p>蛙哩咧！變成青蛙怎麼辦？</p>
+        <button class="copy-button" id="copy-button" type="button">複製指定文案</button>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="rules-title">
+      <h2 class="section-heading" id="rules-title">活動規則與注意事項</h2>
+      <p class="section-intro">請先看完規則，符合條件才能兌換優惠喔！</p>
+      <div class="rules">
+        <ul>
+          <li><strong>指定平台：</strong>限 Instagram（貼文或限時動態）或 Facebook 公開貼文；不接受 LINE 聊天室轉傳或僅存草稿。</li>
+          <li><strong>發布時間：</strong>貼文或限時動態須於園遊會當天發布；兌換時必須仍處於已發布狀態，不可只出示截圖或發布後立即刪除。</li>
+          <li><strong>文案與標記：</strong>內文須完整包含「蛙哩咧！變成青蛙怎麼辦？」並標記 2 位真實有效的朋友帳號。不可標記自己、小帳、官方帳號或不存在的帳號。</li>
+          <li><strong>限時動態：</strong>若使用 IG 限時動態，文案與標記皆須清晰可見，不可縮小至螢幕外或藏在邊角。</li>
+          <li><strong>兌換次數：</strong>每個社群帳號限兌換 1 次，且僅限單筆消費使用。多人同行時，各自完成發文並標記不同朋友者，可各自享有一次單筆結帳優惠；僅一人發文，則該次結帳整筆打折。</li>
+          <li><strong>優惠併用：</strong>優惠僅適用於本攤位販售的餐點，不可與其他優惠券、套餐特價或折扣活動併用。</li>
+          <li><strong>折抵計算：</strong>折扣後金額採四捨五入計算至整數位。</li>
+        </ul>
+        <aside class="safety">
+          <strong>🐸 禮貌尋蛙，安全第一</strong>
+          尋找與合照時請注意自身安全；請勿拍打、拉扯青蛙服裝，或影響青蛙工作人員休息與移動。
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <strong>蛙哩咧 — 攤位嘓二九</strong><br>
+    找到青蛙、拍下回憶、一起吃點好的！<br>
+    製作人：嘓二九宣傳_山蘇孢子（白骨精）
+  </footer>
+
+  <script>
+    const copyButton = document.querySelector("#copy-button");
+    const copyStatus = document.querySelector("#copy-status");
+    const caption = "蛙哩咧！變成青蛙怎麼辦？";
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(caption);
+        copyStatus.textContent = "已複製，可以貼到你的貼文內文囉！";
+      } catch {
+        copyStatus.textContent = "無法自動複製，請手動選取上方指定文案。";
+      }
+    });
+  </script>
+</body>
+</html>
